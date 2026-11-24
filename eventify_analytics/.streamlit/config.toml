@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#075985"
+backgroundColor = "#F5F7FA"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B2733"
+font = "sans-serif"
+baseFontSize = 16
+borderColor = "#7C8B99"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#EEF3F8"
+secondaryBackgroundColor = "#FFFFFF"
+primaryColor = "#075985"
+textColor = "#1B2733"
+borderColor = "#7C8B99"
+showWidgetBorder = true
