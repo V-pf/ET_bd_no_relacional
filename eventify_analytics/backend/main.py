@@ -6,8 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pymongo.errors import ConnectionFailure, DuplicateKeyError, OperationFailure, PyMongoError
 
-from .controllers import consultas, eventos, kpis, usuarios
-from .database import obtener_bd
+from .controllers import consultas, eventos, kpis, sistema, usuarios
 from .services.errores import Conflicto, DatosInvalidos, NoEncontrado
 
 logger = logging.getLogger(__name__)
@@ -26,10 +25,7 @@ for modulo in (usuarios, eventos, consultas, kpis):
     app.include_router(modulo.router, prefix="/api/v1")
 
 
-@app.get("/health", tags=["Sistema"])
-def salud() -> dict:
-    obtener_bd().command("ping")
-    return {"estado": "ok", "mongodb": "conectado"}
+app.include_router(sistema.router)
 
 
 @app.exception_handler(NoEncontrado)

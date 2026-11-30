@@ -4,7 +4,7 @@ from itertools import cycle
 from bson.decimal128 import Decimal128
 from bson import ObjectId
 
-from ..database import obtener_bd
+from ..config.database import obtener_bd
 from ..models.comunes import en_utc
 from .busqueda_usuarios import normalizar_rut
 from .errores import DatosInvalidos

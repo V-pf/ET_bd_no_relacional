@@ -1,5 +1,5 @@
 """Catálogo de ciudades y regiones para la administración de eventos."""
-from ..database import obtener_bd
+from ..config.database import obtener_bd
 from ..models.eventos import Ubicacion, clave_ubicacion
 from .errores import DatosInvalidos
 

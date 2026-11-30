@@ -4,7 +4,7 @@ from collections.abc import Callable
 from bson import ObjectId
 from pymongo import ReturnDocument
 
-from ..database import obtener_bd
+from ..config.database import obtener_bd
 from .errores import Conflicto, NoEncontrado
 
 
