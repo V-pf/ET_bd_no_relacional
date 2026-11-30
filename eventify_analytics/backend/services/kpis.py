@@ -1,5 +1,5 @@
 """Agregaciones de indicadores. Python solo añade las descripciones."""
-from ..database import obtener_bd
+from ..config.database import obtener_bd
 from .consultas import VENTA_CONFIRMADA, porcentaje, ventas_embebidas
 
 

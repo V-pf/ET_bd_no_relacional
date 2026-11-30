@@ -371,8 +371,20 @@ db.usuarios.createIndex({ apellido_busqueda: 1 }, { name: "ix_usuarios_apellido_
 db.usuarios.createIndex({ nombre_completo_busqueda: 1 }, { name: "ix_usuarios_nombre_completo_busqueda" });
 db.usuarios.createIndex({ correo_busqueda: 1 }, { name: "ix_usuarios_correo_busqueda" });
 db.eventos.createIndex({ "ubicacion.ciudad": 1, fecha_evento: 1 }, { name: "ix_eventos_ciudad_fecha" });
+
+// Tickets económicos: la API filtra por ciudad normalizada exacta y luego
+// por un rango de fecha_evento. Ese orden acota el recorrido a una ciudad
+// y permite recorrer sus fechas de menor a mayor.
 db.eventos.createIndex({ "ubicacion.ciudad_key": 1, fecha_evento: 1 }, { name: "ix_eventos_ciudad_key_fecha" });
+
+// Compras por usuario: usuario_id acota el $match inicial a un comprador.
+// fecha_compra ordena las claves dentro del comprador. La API ordena el
+// detalle final después de desglosar los ítems de las órdenes.
 db.ordenes_compra.createIndex({ usuario_id: 1, fecha_compra: -1 }, { name: "ix_ordenes_usuario_fecha" });
+
+// Ventas, ocupación y alertas: el $lookup busca las órdenes de cada evento
+// por evento_id y restringe el rango a estado "pagada". El pipeline comprueba
+// confirmado por separado antes de sumar los ítems de las órdenes.
 db.ordenes_compra.createIndex({ evento_id: 1, estado: 1 }, { name: "ix_ordenes_evento_estado" });
 db.resenas_evaluaciones.createIndex({ evento_id: 1, fecha_resena: -1 }, { name: "ix_resenas_evento_fecha" });
 

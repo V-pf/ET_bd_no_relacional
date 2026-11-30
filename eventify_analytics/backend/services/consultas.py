@@ -1,9 +1,9 @@
-"""Pipelines y variantes para el dashboard."""
+"""Pipelines de la evaluación 2 y variantes para el dashboard."""
 from datetime import datetime, timezone
 
 from bson import ObjectId
 
-from ..database import obtener_bd
+from ..config.database import obtener_bd
 from ..models.eventos import clave_ubicacion
 from .errores import NoEncontrado
 
